@@ -1,0 +1,162 @@
+import React, { useState } from 'react';
+import Swal from 'sweetalert2';
+
+const AddRecipe = () => {
+  const [formData, setFormData] = useState({
+    image: '',
+    title: '',
+    ingredients: '',
+    instruction: '',
+    cuisine: 'Italian',
+    prepTime: '',
+    categories: [],
+  });
+
+  const handleChange = (e) => {
+    const { name, value, type, checked } = e.target;
+
+    if (type === 'checkbox') {
+      setFormData((prev) => ({
+        ...prev,
+        categories: checked
+          ? [...prev.categories, value]
+          : prev.categories.filter((cat) => cat !== value),
+      }));
+    } else {
+      setFormData((prev) => ({ ...prev, [name]: value }));
+    }
+  };
+
+  const handleAddRecipe = (e) => {
+        e.preventDefault();
+        const form = e.target;
+        const formData = new FormData(form);
+        const newRecipe = Object.fromEntries(formData.entries());
+        console.log(newRecipe);
+
+
+
+    fetch('http://localhost:3000/recipes', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(formData),
+    })
+      .then((res) => res.json())
+      .then((data) => {
+        if(data.insertedId){
+          console.log('added successfully')
+          Swal.fire({
+            title: "Recipe added successfully!",
+            icon: "success",
+            draggable: true
+          });
+        }
+      });
+  };
+
+  return (
+    <div className='max-w-7xl mx-auto p-24'>
+      <div className='text-center p-12 space-y-4'>
+        <h1 className='text-6xl'>Add New Recipe</h1>
+        <p>
+          Share your delicious creations with the community! Fill in the details below to add your recipe and inspire others to cook your masterpiece.
+        </p>
+      </div>
+      <form onSubmit={handleAddRecipe}>
+        <div className='grid grid-cols-1 md:grid-cols-2 gap-6'>
+          <fieldset className='fieldset bg-base-200 border-base-300 rounded-box border p-4'>
+            <label className='label'>Recipe Image</label>
+            <input
+              type='text'
+              name='image'
+              className='input w-full'
+              placeholder='Image URL'
+              value={formData.image}
+              onChange={handleChange}
+              required
+            />
+          </fieldset>
+          <fieldset className='fieldset bg-base-200 border-base-300 rounded-box border p-4'>
+            <label className='label'>Recipe Title</label>
+            <input
+              type='text'
+              name='title'
+              className='input w-full'
+              placeholder='e.g. Grilled Chicken'
+              value={formData.title}
+              onChange={handleChange}
+              required
+            />
+          </fieldset>
+          <fieldset className='fieldset bg-base-200 border-base-300 rounded-box border p-4'>
+            <label className='label'>Recipe Ingredients</label>
+            <textarea
+              className='input w-full'
+              name='ingredients'
+              placeholder='Ingredients'
+              value={formData.ingredients}
+              onChange={handleChange}
+              required
+            />
+          </fieldset>
+          <fieldset className='fieldset bg-base-200 border-base-300 rounded-box border p-4'>
+            <label className='label'>Recipe Instructions</label>
+            <textarea
+              className='input w-full'
+              name='instruction'
+              placeholder='Instructions'
+              value={formData.instruction}
+              onChange={handleChange}
+              required
+            />
+          </fieldset>
+          <fieldset className='fieldset bg-base-200 border-base-300 rounded-box border p-4'>
+            <label className='label'>Cuisine Type</label>
+            <select
+              name='cuisine'
+              className='input w-full'
+              value={formData.cuisine}
+              onChange={handleChange}
+            >
+              <option value='Italian'>Italian</option>
+              <option value='Mexican'>Mexican</option>
+              <option value='Indian'>Indian</option>
+              <option value='Chinese'>Chinese</option>
+              <option value='Others'>Others</option>
+            </select>
+          </fieldset>
+          <fieldset className='fieldset bg-base-200 border-base-300 rounded-box border p-4'>
+            <label className='label'>Preparation Time (in minutes)</label>
+            <input
+              type='number'
+              name='prepTime'
+              className='input w-full'
+              placeholder='e.g. 30'
+              value={formData.prepTime}
+              onChange={handleChange}
+              required
+            />
+          </fieldset>
+        </div>
+        <fieldset className='flex gap-4 my-6 flex-wrap'>
+          {['Breakfast', 'Lunch', 'Dinner', 'Dessert', 'Vegan'].map((category) => (
+            <label key={category} className='flex items-center gap-2'>
+              <input
+                type='checkbox'
+                value={category}
+                checked={formData.categories.includes(category)}
+                onChange={handleChange}
+              />
+              {category}
+            </label>
+          ))}
+        </fieldset>
+        <input type='submit' className='btn w-full' value='Add Recipe' />
+      </form>
+    </div>
+  );
+};
+
+export default AddRecipe;
