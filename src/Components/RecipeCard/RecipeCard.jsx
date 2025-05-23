@@ -1,0 +1,28 @@
+import React from 'react';
+
+const RecipeCard = ({recipe}) => {
+    const {image, title, cuisine } = recipe;
+    return (
+      <div className="card bg-base-100 shadow-sm">
+            <figure>
+                <img className=''
+                src={image}
+                alt="Shoes" />
+            </figure>
+            <div className="card-body">
+                <h2 className="card-title text-orange-600">{title}</h2>
+                <p>Cuisine Type: {cuisine}</p>
+                <p>Like Count: {0}</p>
+                <div className="card-actions justify-center">
+                <button className="btn bg-green-400 text-white font-bold w-full">Buy Now</button>
+                </div>
+            </div>
+        </div>
+
+      
+        
+        
+    );
+};
+
+export default RecipeCard;

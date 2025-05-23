@@ -41,14 +41,14 @@ const AddRecipe = () => {
       headers: {
         'Content-Type': 'application/json',
       },
-      body: JSON.stringify(formData),
+      body: JSON.stringify(newRecipe),
     })
       .then((res) => res.json())
       .then((data) => {
         if(data.insertedId){
           console.log('added successfully')
           Swal.fire({
-            title: "Recipe added successfully!",
+            title: "Recipe Added successfully!",
             icon: "success",
             draggable: true
           });
@@ -142,7 +142,7 @@ const AddRecipe = () => {
         </div>
         <fieldset className='flex gap-4 my-6 flex-wrap'>
           {['Breakfast', 'Lunch', 'Dinner', 'Dessert', 'Vegan'].map((category) => (
-            <label key={category} className='flex items-center gap-2'>
+            <label className='flex items-center gap-2'>
               <input
                 type='checkbox'
                 value={category}
@@ -153,7 +153,7 @@ const AddRecipe = () => {
             </label>
           ))}
         </fieldset>
-        <input type='submit' className='btn w-full' value='Add Recipe' />
+        <input type='submit' className='btn w-full bg-green-400 text-white' value='Add Recipe' />
       </form>
     </div>
   );

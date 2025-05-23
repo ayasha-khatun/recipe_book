@@ -7,6 +7,9 @@ import Home from "../Pages/Home/Home";
 import AddRecipe from "../Pages/AddRecipe/AddRecipe";
 import AllRecipe from "../Pages/AllRecipe/AllRecipe";
 import MyRecipe from './../Pages/MyRecipe/MyRecipe';
+import Login from "../Pages/Login/Login";
+import Register from "../Pages/Register/Register";
+import AuthLayout from "../Layout/AuthLayout";
 
 const router = createBrowserRouter([
   {
@@ -15,11 +18,12 @@ const router = createBrowserRouter([
     children:[
         {
             index: true,
-            // loader: () => fetch('')
+            loader: () => fetch('http://localhost:3000/recipes'),
             Component: Home
         },
         {
-            path: 'allRecipe',
+            path: 'allRecipes',
+            loader: () => fetch('http://localhost:3000/recipes'),
             Component:AllRecipe
         },
         {
@@ -27,12 +31,27 @@ const router = createBrowserRouter([
             Component: AddRecipe
         },
         {
-            path:'myRecipe',
+            path:'myRecipes',
             Component: MyRecipe
-        }
+        },
 
     ]
-  }
+  },
+  {
+      path: 'auth',
+      Component: AuthLayout,
+      children:[
+        {
+            path: '/auth/login',
+            Component: Login
+        },
+        {
+            path: '/auth/register',
+            Component: Register
+        }
+      ]
+
+   }
 ]);
 
 export default router;
