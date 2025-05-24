@@ -22,7 +22,7 @@ const AllRecipeCard = ({recipe}) => {
     </div>
 
     <Link
-      to={`/recipe/${recipe._id}`}
+      to={`/recipeDetails/${recipe._id}`}
       className="ml-4 text-center bg-green-500 text-white py-2 px-4 rounded hover:bg-orange-700 transition"
     >
       See Details

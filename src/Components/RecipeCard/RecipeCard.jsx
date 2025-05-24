@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router';
 
 const RecipeCard = ({recipe}) => {
     const {image, title, cuisine } = recipe;
@@ -14,7 +15,7 @@ const RecipeCard = ({recipe}) => {
                 <p>Cuisine Type: {cuisine}</p>
                 <p>Like Count: {0}</p>
                 <div className="card-actions justify-center">
-                <button className="btn bg-green-400 text-white font-bold w-full">Buy Now</button>
+                <Link to={`/recipeDetails/${recipe._id}`} className="btn bg-green-400 text-white font-bold w-full">See Details</Link>
                 </div>
             </div>
         </div>

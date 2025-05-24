@@ -1,77 +1,86 @@
-import { useState } from "react";
-import { NavLink } from "react-router";
+import { useContext, useState } from "react";
+import { NavLink, useNavigate } from "react-router";
 import { FaBars, FaTimes } from "react-icons/fa";
 import logo from '../../assets/logo.png'
+import { AuthContext } from './../../Contexts/AuthContexts';
 
 const Navbar = () => {
+  const { user, logOut } = useContext(AuthContext);
   const [isOpen, setIsOpen] = useState(false);
+  const navigate = useNavigate();
 
-  const centerLinks = (
-    <>
-      <NavLink
-        to="/"
-        className={({ isActive }) =>
-          isActive ? "text-green-500 font-semibold" : "hover:text-green-500"
-        }
-      >
-        Home
-      </NavLink>
-      <NavLink
-        to="/allRecipes"
-        className={({ isActive }) =>
-          isActive ? "text-green-500 font-semibold" : "hover:text-green-500"
-        }
-      >
-        All Recipes
-      </NavLink>
-      <NavLink
-        to="/addRecipe"
-        className={({ isActive }) =>
-          isActive ? "text-green-500 font-semibold" : "hover:text-green-500"
-        }
-      >
-        Add Recipes
-      </NavLink>
-      <NavLink
-        to="/myRecipes"
-        className={({ isActive }) =>
-          isActive ? "text-green-500 font-semibold" : "hover:text-green-500"
-        }
-      >
-        My Recipes
-      </NavLink>
-    </>
-  );
+  const handleLogout = () => {
+    logOut()
+      .then(() =>{
+         navigate("/");
+      })
+  };
 
-  const authLinks = (
-    <>
-      <NavLink
-        to="/auth/login"
-        className="text-white font-semibold bg-green-500 px-5 py-2 rounded-2xl"
-      >
-        Login
-      </NavLink>
-      
-    </>
-  );
 
   return (
+
     <nav className="bg-white shadow-md sticky top-0 z-50">
       <div className="max-w-7xl mx-auto px-4 py-1 flex items-center justify-between">
         {/* Logo */}
         <div className="flex items-center">
-          <img className="w-20 h-18" src={logo} alt="" />
+          <img className="w-20 h-18" src={logo} alt="logo" />
           <p className="-ml-3 text-2xl font-bold text-gray-600">Recipe Book</p>
         </div>
 
         {/* Center Nav */}
         <div className="hidden md:flex space-x-6 text-sm justify-center flex-1">
-          {centerLinks}
+          <NavLink to="/" className={({ isActive }) => isActive ? "text-green-500 font-semibold" : "hover:text-green-500"}>
+            Home
+          </NavLink>
+          <NavLink to="/allRecipes" className={({ isActive }) => isActive ? "text-green-500 font-semibold" : "hover:text-green-500"}>
+            All Recipes
+          </NavLink>
+
+          {user && (
+            <>
+              <NavLink to="/addRecipe" className={({ isActive }) => isActive ? "text-green-500 font-semibold" : "hover:text-green-500"}>
+                Add Recipe
+              </NavLink>
+              <NavLink to="/myRecipes" className={({ isActive }) => isActive ? "text-green-500 font-semibold" : "hover:text-green-500"}>
+                My Recipes
+              </NavLink>
+            </>
+          )}
         </div>
 
         {/* Auth Buttons */}
-        <div className="hidden md:flex space-x-4 text-sm ml-auto">
-          {authLinks}
+        <div className="hidden md:flex space-x-4 text-sm ml-auto items-center">
+          {!user ? (
+            <>
+              <NavLink to="/auth/login" className="text-white font-semibold bg-green-500 px-5 py-2 rounded-2xl">
+                Login
+              </NavLink>
+              <NavLink to="/auth/register" className="text-white font-semibold bg-orange-500 px-5 py-2 rounded-2xl">
+                Register
+              </NavLink>
+            </>
+          ) : (
+            <>
+              <div className="relative group cursor-pointer">
+                <img
+                  src={user.image}
+                  alt="profile"
+                  className="w-10 h-10 rounded-full border border-gray-300"
+                />
+                {/* On hover show email */}
+                <div className="absolute right-0 mt-12 w-48 bg-white border rounded shadow-md opacity-0 group-hover:opacity-100 transition-opacity px-3 py-2 text-sm text-gray-700">
+                  {user.email}
+                </div>
+              </div>
+
+              <button
+                onClick={handleLogout}
+                className="text-white font-semibold bg-red-500 px-5 py-2 rounded-2xl hover:bg-red-600 transition"
+              >
+                Logout
+              </button>
+            </>
+          )}
         </div>
 
         {/* Mobile Menu Toggle */}
@@ -85,8 +94,50 @@ const Navbar = () => {
       {/* Mobile Menu */}
       {isOpen && (
         <div className="md:hidden flex flex-col gap-4 px-4 pb-4 text-sm">
-          <div className="flex flex-col gap-2 border-b pb-2">{centerLinks}</div>
-          <div className="flex flex-col gap-2">{authLinks}</div>
+          <NavLink to="/" className={({ isActive }) => isActive ? "text-green-500 font-semibold" : "hover:text-green-500"}>
+            Home
+          </NavLink>
+          <NavLink to="/allRecipes" className={({ isActive }) => isActive ? "text-green-500 font-semibold" : "hover:text-green-500"}>
+            All Recipes
+          </NavLink>
+
+          {user && (
+            <>
+              <NavLink to="/addRecipe" className={({ isActive }) => isActive ? "text-green-500 font-semibold" : "hover:text-green-500"}>
+                Add Recipe
+              </NavLink>
+              <NavLink to="/myRecipes" className={({ isActive }) => isActive ? "text-green-500 font-semibold" : "hover:text-green-500"}>
+                My Recipes
+              </NavLink>
+            </>
+          )}
+
+          {!user ? (
+            <>
+            <button
+                onClick={() =>
+                  document.documentElement.classList.toggle("dark")
+                }
+                className="ml-auto px-4 py-2 bg-gray-800 text-white rounded"
+>
+                Toggle Theme
+            </button>
+
+              <NavLink to="/auth/login" className="text-white font-semibold bg-green-500 px-5 py-2 rounded-2xl">
+                Login
+              </NavLink>
+              <NavLink to="/auth/register" className="text-white font-semibold bg-orange-500 px-5 py-2 rounded-2xl">
+                Register
+              </NavLink>
+            </>
+          ) : (
+            <button
+              onClick={handleLogout}
+              className="text-white font-semibold bg-red-500 px-5 py-2 rounded-2xl hover:bg-red-600 transition"
+            >
+              Logout
+            </button>
+          )}
         </div>
       )}
     </nav>

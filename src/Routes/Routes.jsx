@@ -10,6 +10,10 @@ import MyRecipe from './../Pages/MyRecipe/MyRecipe';
 import Login from "../Pages/Login/Login";
 import Register from "../Pages/Register/Register";
 import AuthLayout from "../Layout/AuthLayout";
+import RecipeDetails from "../Components/RecipeDetails/RecipeDetails";
+import PrivateRoute from "../Contexts/PrivateRoutes";
+import ForgetPass from "../Components/ForgetPass";
+import MyRecipes from "./../Pages/MyRecipe/MyRecipe";
 
 const router = createBrowserRouter([
   {
@@ -18,7 +22,7 @@ const router = createBrowserRouter([
     children:[
         {
             index: true,
-            loader: () => fetch('http://localhost:3000/recipes'),
+            loader: () => fetch('http://localhost:3000/recipes-top'),
             Component: Home
         },
         {
@@ -28,12 +32,25 @@ const router = createBrowserRouter([
         },
         {
             path: 'addRecipe',
-            Component: AddRecipe
+            element: (
+                <PrivateRoute>
+                <AddRecipe></AddRecipe>
+                </PrivateRoute>
+            )
         },
         {
             path:'myRecipes',
-            Component: MyRecipe
+             element: (
+                <PrivateRoute>
+                <MyRecipes></MyRecipes>
+                </PrivateRoute>
+            )
         },
+        {
+            path: 'recipeDetails/:id',
+            loader: ({params}) => fetch(`http://localhost:3000/recipes/${params.id}`),
+            Component: RecipeDetails
+        }
 
     ]
   },
@@ -51,6 +68,10 @@ const router = createBrowserRouter([
         }
       ]
 
+   },
+   {
+    path: 'forget',
+    Component: ForgetPass
    }
 ]);
 

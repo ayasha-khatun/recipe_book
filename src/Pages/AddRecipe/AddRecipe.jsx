@@ -1,7 +1,10 @@
-import React, { useState } from 'react';
+import React, { useState, useContext } from 'react';
 import Swal from 'sweetalert2';
+import { AuthContext } from '../../Contexts/AuthContexts'; // 🔁 Update the path as needed
 
 const AddRecipe = () => {
+  const { user } = useContext(AuthContext); // ✅ Logged-in user context
+
   const [formData, setFormData] = useState({
     image: '',
     title: '',
@@ -28,13 +31,12 @@ const AddRecipe = () => {
   };
 
   const handleAddRecipe = (e) => {
-        e.preventDefault();
-        const form = e.target;
-        const formData = new FormData(form);
-        const newRecipe = Object.fromEntries(formData.entries());
-        console.log(newRecipe);
+    e.preventDefault();
 
-
+    const newRecipe = {
+      ...formData,
+      email: user?.email || 'guest@recipe.com', // ✅ Include user email
+    };
 
     fetch('http://localhost:3000/recipes', {
       method: 'POST',
@@ -45,12 +47,21 @@ const AddRecipe = () => {
     })
       .then((res) => res.json())
       .then((data) => {
-        if(data.insertedId){
-          console.log('added successfully')
+        if (data.insertedId || data.acknowledged) {
           Swal.fire({
-            title: "Recipe Added successfully!",
-            icon: "success",
-            draggable: true
+            title: 'Recipe Added successfully!',
+            icon: 'success',
+          });
+
+          // Optional: Reset form
+          setFormData({
+            image: '',
+            title: '',
+            ingredients: '',
+            instruction: '',
+            cuisine: 'Italian',
+            prepTime: '',
+            categories: [],
           });
         }
       });
@@ -140,9 +151,10 @@ const AddRecipe = () => {
             />
           </fieldset>
         </div>
+
         <fieldset className='flex gap-4 my-6 flex-wrap'>
           {['Breakfast', 'Lunch', 'Dinner', 'Dessert', 'Vegan'].map((category) => (
-            <label className='flex items-center gap-2'>
+            <label className='flex items-center gap-2' key={category}>
               <input
                 type='checkbox'
                 value={category}
@@ -153,7 +165,12 @@ const AddRecipe = () => {
             </label>
           ))}
         </fieldset>
-        <input type='submit' className='btn w-full bg-green-400 text-white' value='Add Recipe' />
+
+        <input
+          type='submit'
+          className='btn w-full bg-green-400 text-white'
+          value='Add Recipe'
+        />
       </form>
     </div>
   );
