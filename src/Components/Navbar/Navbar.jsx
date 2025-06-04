@@ -3,6 +3,7 @@ import { NavLink, useNavigate } from "react-router";
 import { FaBars, FaTimes } from "react-icons/fa";
 import logo from '../../assets/logo.png'
 import { AuthContext } from './../../Contexts/AuthContexts';
+import ThemeToggle from "../ThemeTroggle/ThemeTroggle";
 
 const Navbar = () => {
   const { user, logOut } = useContext(AuthContext);
@@ -15,6 +16,8 @@ const Navbar = () => {
          navigate("/");
       })
   };
+
+  
 
 
   return (
@@ -35,6 +38,7 @@ const Navbar = () => {
           <NavLink to="/allRecipes" className={({ isActive }) => isActive ? "text-green-500 font-semibold" : "hover:text-green-500"}>
             All Recipes
           </NavLink>
+          {/* <ThemeToggle></ThemeToggle> */}
 
           {user && (
             <>
@@ -52,6 +56,7 @@ const Navbar = () => {
         <div className="hidden md:flex space-x-4 text-sm ml-auto items-center">
           {!user ? (
             <>
+              <ThemeToggle></ThemeToggle>
               <NavLink to="/auth/login" className="text-white font-semibold bg-green-500 px-5 py-2 rounded-2xl">
                 Login
               </NavLink>
@@ -61,6 +66,7 @@ const Navbar = () => {
             </>
           ) : (
             <>
+              <ThemeToggle></ThemeToggle>
               <div className="relative group cursor-pointer">
                 <img
                   src={user.image}

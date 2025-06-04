@@ -14,11 +14,13 @@ import RecipeDetails from "../Components/RecipeDetails/RecipeDetails";
 import PrivateRoute from "../Contexts/PrivateRoutes";
 import ForgetPass from "../Components/ForgetPass";
 import MyRecipes from "./../Pages/MyRecipe/MyRecipe";
+import ErrorPage from "../Pages/ErrorPage/ErrorPage";
 
 const router = createBrowserRouter([
   {
     path: "/",
     Component: Root,
+    errorElement: <ErrorPage></ErrorPage>,
     children:[
         {
             index: true,
@@ -57,6 +59,7 @@ const router = createBrowserRouter([
   {
       path: 'auth',
       Component: AuthLayout,
+      errorElement: <ErrorPage></ErrorPage>,
       children:[
         {
             path: '/auth/login',
@@ -71,8 +74,10 @@ const router = createBrowserRouter([
    },
    {
     path: 'forget',
-    Component: ForgetPass
+    Component: ForgetPass,
+    errorElement: <ErrorPage></ErrorPage>
    }
+   
 ]);
 
 export default router;

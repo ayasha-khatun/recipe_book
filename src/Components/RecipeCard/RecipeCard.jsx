@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router';
 
 const RecipeCard = ({recipe}) => {
-    const {image, title, cuisine } = recipe;
+    const {image, title, cuisine, likes } = recipe;
     return (
       <div className="card bg-base-100 shadow-sm">
             <figure>
@@ -13,7 +13,7 @@ const RecipeCard = ({recipe}) => {
             <div className="card-body">
                 <h2 className="card-title text-orange-600">{title}</h2>
                 <p>Cuisine Type: {cuisine}</p>
-                <p>Like Count: {0}</p>
+                <p>Like Count: { likes || 0}</p>
                 <div className="card-actions justify-center">
                 <Link to={`/recipeDetails/${recipe._id}`} className="btn bg-green-400 text-white font-bold w-full">See Details</Link>
                 </div>

@@ -13,6 +13,7 @@ const AddRecipe = () => {
     cuisine: 'Italian',
     prepTime: '',
     categories: [],
+    user
   });
 
   const handleChange = (e) => {
@@ -62,6 +63,7 @@ const AddRecipe = () => {
             cuisine: 'Italian',
             prepTime: '',
             categories: [],
+            like: ''
           });
         }
       });
