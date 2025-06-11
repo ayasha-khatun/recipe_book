@@ -111,10 +111,7 @@ const MyRecipes = () => {
       {recipes.length === 0 ? (
         <div className="text-center py-12">
           <p className="text-xl mb-4">You haven't added any recipes yet!</p>
-          <button 
-            onClick={() => navigate('/addRecipe')}
-            className="btn bg-green-500 text-white"
-          >
+          <button onClick={() => navigate('/addRecipe')} className="btn bg-green-500 text-white">
             Add Your First Recipe
           </button>
         </div>
@@ -131,6 +128,8 @@ const MyRecipes = () => {
               </figure>
               <div className="card-body">
                 <h2 className="card-title">{recipe.title}</h2>
+                <p><strong>Ingredients:</strong> {recipe.ingredients}</p>
+                <p><strong>Instructions:</strong> {recipe.instructions}</p>
                 <p><strong>Cuisine:</strong> {recipe.cuisineType}</p>
                 <p><strong>Prep Time:</strong> {recipe.preparationTime} minutes</p>
                 <p><strong>Categories:</strong> {recipe.categories?.join(', ')}</p>
@@ -168,6 +167,7 @@ const MyRecipes = () => {
             </button>
             <h3 className="text-2xl mb-4">Update Recipe</h3>
             <form onSubmit={handleUpdateSubmit} className="space-y-3">
+              
               <input 
                 name="image" 
                 defaultValue={selectedRecipe.image} 

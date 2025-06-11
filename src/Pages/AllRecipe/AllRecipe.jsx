@@ -1,41 +1,31 @@
-import React, { useEffect, useState } from 'react';
-import axios from 'axios';
+import { useEffect, useState } from 'react';
 import AllRecipeCard from '../../Components/AllRecipeCard/AllRecipeCard';
+import CuisineFilter from '../../Components/CuisineFilter/CuisineFilter';
 
 const AllRecipe = () => {
   const [recipes, setRecipes] = useState([]);
-  const [categories, setCategories] = useState(["All"]);
-  const [cuisines, setCuisines] = useState(["All"]);
-  const [selectedCategory, setSelectedCategory] = useState("All");
-  const [selectedCuisine, setSelectedCuisine] = useState("All");
+  const [filteredRecipes, setFilteredRecipes] = useState([]);
+  const [selectedCuisine, setSelectedCuisine] = useState('All');
 
-  // Fetch categories
   useEffect(() => {
-    axios.get('http://localhost:3000/categories')
-      .then(res => setCategories(res.data));
+    fetch('http://localhost:3000/recipes')
+      .then(res => res.json())
+      .then(data => {
+        setRecipes(data);
+        setFilteredRecipes(data);
+      });
   }, []);
 
-  // Fetch cuisines
   useEffect(() => {
-    axios.get('http://localhost:3000/cuisines')
-      .then(res => setCuisines(res.data));
-  }, []);
-
-  // Fetch recipes with filters
-  useEffect(() => {
-    let url = 'http://localhost:3000/recipes';
-    const params = new URLSearchParams();
-
-    if (selectedCategory !== "All") {
-      params.append("category", selectedCategory);
+    if (selectedCuisine === 'All') {
+      setFilteredRecipes(recipes);
+    } else {
+      const filtered = recipes.filter(
+      recipe => recipe.cuisine === selectedCuisine
+    );
+      setFilteredRecipes(filtered);
     }
-    if (selectedCuisine !== "All") {
-      params.append("cuisine", selectedCuisine);
-    }
-
-    axios.get(`${url}?${params.toString()}`)
-      .then(res => setRecipes(res.data));
-  }, [selectedCategory, selectedCuisine]);
+  }, [selectedCuisine, recipes]);
 
   return (
     <section className="max-w-7xl mx-auto px-4 py-12">
@@ -44,15 +34,16 @@ const AllRecipe = () => {
         Browse by category or cuisine and find your next dish!
       </p>
 
-
-     
+      <CuisineFilter selectedCuisine={selectedCuisine} setSelectedCuisine={setSelectedCuisine} />
 
       {/* Recipe Cards */}
       <div>
-        {recipes.length ? (
-          recipes.map(recipe => <AllRecipeCard key={recipe._id} recipe={recipe} />)
+        {filteredRecipes.length ? (
+          filteredRecipes.map(recipe => (
+            <AllRecipeCard key={recipe._id} recipe={recipe} />
+          ))
         ) : (
-          <p className="text-center col-span-full text-gray-500">No recipes found with current filters.</p>
+          <p className="text-center col-span-full text-gray-500">No recipes found.</p>
         )}
       </div>
     </section>

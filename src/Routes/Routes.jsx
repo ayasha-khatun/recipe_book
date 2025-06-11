@@ -6,7 +6,6 @@ import Root from "../Root/Root";
 import Home from "../Pages/Home/Home";
 import AddRecipe from "../Pages/AddRecipe/AddRecipe";
 import AllRecipe from "../Pages/AllRecipe/AllRecipe";
-import MyRecipe from './../Pages/MyRecipe/MyRecipe';
 import Login from "../Pages/Login/Login";
 import Register from "../Pages/Register/Register";
 import AuthLayout from "../Layout/AuthLayout";
@@ -15,6 +14,7 @@ import PrivateRoute from "../Contexts/PrivateRoutes";
 import ForgetPass from "../Components/ForgetPass";
 import MyRecipes from "./../Pages/MyRecipe/MyRecipe";
 import ErrorPage from "../Pages/ErrorPage/ErrorPage";
+import CuisineRecipes from './../Components/CuisineRecipes/CuisineRecipes';
 
 const router = createBrowserRouter([
   {
@@ -22,9 +22,8 @@ const router = createBrowserRouter([
     Component: Root,
     errorElement: <ErrorPage></ErrorPage>,
     children:[
-        {
+       {
             index: true,
-            loader: () => fetch('http://localhost:3000/recipes-top'),
             Component: Home
         },
         {
@@ -33,6 +32,13 @@ const router = createBrowserRouter([
             Component:AllRecipe
         },
         {
+            path: 'cuisine/:cuisine',
+            loader: ({ params }) =>
+                fetch(`http://localhost:3000/recipes?cuisine=${params.cuisineType}`),
+            element: <CuisineRecipes />
+        },
+
+        {
             path: 'addRecipe',
             element: (
                 <PrivateRoute>
@@ -40,6 +46,8 @@ const router = createBrowserRouter([
                 </PrivateRoute>
             )
         },
+       
+       
         {
             path:'myRecipes',
              element: (

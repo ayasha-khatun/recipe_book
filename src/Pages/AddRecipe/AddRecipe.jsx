@@ -1,9 +1,11 @@
 import React, { useState, useContext } from 'react';
 import Swal from 'sweetalert2';
 import { AuthContext } from '../../Contexts/AuthContexts'; // 🔁 Update the path as needed
+import { useNavigate } from 'react-router';
 
 const AddRecipe = () => {
-  const { user } = useContext(AuthContext); // ✅ Logged-in user context
+  const { user } = useContext(AuthContext);
+  const navigate = useNavigate();
 
   const [formData, setFormData] = useState({
     image: '',
@@ -169,7 +171,7 @@ const AddRecipe = () => {
         </fieldset>
 
         <input
-          type='submit'
+          type='submit' onClick={() => navigate('/allRecipes')}
           className='btn w-full bg-green-400 text-white'
           value='Add Recipe'
         />

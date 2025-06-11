@@ -1,4 +1,4 @@
-import { useContext, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import { NavLink, useNavigate } from "react-router";
 import { FaBars, FaTimes } from "react-icons/fa";
 import logo from '../../assets/logo.png'
@@ -8,6 +8,7 @@ import ThemeToggle from "../ThemeTroggle/ThemeTroggle";
 const Navbar = () => {
   const { user, logOut } = useContext(AuthContext);
   const [isOpen, setIsOpen] = useState(false);
+  const [userData, setUserData] = useState(null);
   const navigate = useNavigate();
 
   const handleLogout = () => {
@@ -16,6 +17,14 @@ const Navbar = () => {
          navigate("/");
       })
   };
+
+  useEffect(() => {
+    if (user?.email) {
+      fetch(`http://localhost:3000/users?email=${user.email}`)
+        .then(res => res.json())
+        .then(data => setUserData(data[0])); // assume only 1 user with email
+    }
+  }, [user]);
 
   
 
@@ -69,7 +78,7 @@ const Navbar = () => {
               <ThemeToggle></ThemeToggle>
               <div className="relative group cursor-pointer">
                 <img
-                  src={user.image}
+                  src={user?.photo}
                   alt="profile"
                   className="w-10 h-10 rounded-full border border-gray-300"
                 />
