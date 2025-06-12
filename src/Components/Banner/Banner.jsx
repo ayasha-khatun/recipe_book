@@ -1,6 +1,5 @@
 import React from 'react';
 import banner from '../../assets/banner.png'
-import { Slide } from 'react-awesome-reveal';
 
 const Banner = () => {
     return (
