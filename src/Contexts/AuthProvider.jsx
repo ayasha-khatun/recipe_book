@@ -9,6 +9,7 @@ import {
   signOut
 } from 'firebase/auth';
 import { auth } from '../firebase.init';
+import Swal from 'sweetalert2';
 
 const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
@@ -25,51 +26,49 @@ const AuthProvider = ({ children }) => {
     return signInWithEmailAndPassword(auth, email, password);
   };
 
-  const googleLogin = () => {
+  const googleLogin = async () => {
     setLoading(true);
-    return signInWithPopup(auth, googleProvider)
-      .then((result) => {
-        const loggedInUser = result.user;
+    try {
+      const result = await signInWithPopup(auth, googleProvider);
+      const loggedInUser = result.user;
 
-        const userData = {
-          email: loggedInUser.email,
-          name: loggedInUser.displayName,
-          photo: loggedInUser.photoURL
-        };
+      const userData = {
+        email: loggedInUser.email,
+        name: loggedInUser.displayName,
+        photo: loggedInUser.photoURL
+      };
 
-        fetch("http://localhost:3000/users", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(userData)
-        })
-          .then((res) => res.json())
-          .then((data) => {
-            console.log("User saved to DB:", data);
-          })
-          .catch((error) => {
-            console.error("Error saving user to DB:", error);
-          });
-
-        return result;
-      })
-      .catch((error) => {
-        console.error("Google login error:", error);
-        throw error;
-      })
-      .finally(() => {
-        setLoading(false);
+      const res = await fetch("http://localhost:3000/users", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(userData)
       });
+
+      const data = await res.json();
+
+      if (data.insertedId || data.acknowledged) {
+        Swal.fire({
+          position: 'top-end',
+          icon: 'success',
+          title: 'Account has been created',
+          showConfirmButton: false,
+          timer: 1500,
+        });
+      }
+      return result;
+    } catch (error) {
+      console.error("Google login error:", error);
+      throw error;
+    } finally {
+      setLoading(false);
+    }
   };
 
   const logOut = () => {
     setLoading(true);
     return signOut(auth)
-      .then(() => {
-        setUser(null);
-      })
-      .finally(() => {
-        setLoading(false);
-      });
+      .then(() => setUser(null))
+      .finally(() => setLoading(false));
   };
 
   useEffect(() => {

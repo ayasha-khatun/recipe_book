@@ -55,6 +55,11 @@ const Login = () => {
     try {
       await googleLogin();
       navigate(from, { replace: true });
+       Swal.fire({
+              icon: 'success',
+              title: 'Login Successful',
+              text: data.message || 'You are now logged in!',
+            });
     } catch (error) {
       Swal.fire({
         icon: 'error',
