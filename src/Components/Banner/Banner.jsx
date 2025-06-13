@@ -10,7 +10,7 @@ const Banner = () => {
         
         <h1 className="text-4xl md:text-6xl font-bold mb-6 drop-shadow-lg">
           Welcome to {' '}
-          <span className='text-green-400'>
+          <span className='text-green-500'>
             <Typewriter  words={['Recipe Book', 'Food Haven', 'Kitchen Diary']}
                             loop={0}
                             cursor
