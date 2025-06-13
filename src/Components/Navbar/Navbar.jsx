@@ -21,7 +21,6 @@ const Navbar = () => {
           if (matched) {
             setCurrentUser(matched);
           } else {
-            // Fallback for Google login or missing user in DB
             setCurrentUser({
               name: user.displayName,
               email: user.email,
@@ -30,13 +29,18 @@ const Navbar = () => {
           }
         });
     } else {
-      setCurrentUser(null); // Clear user on logout
+      setCurrentUser(null);
     }
   }, [user]);
 
   const handleLogout = () => {
     logOut().then(() => navigate("/"));
   };
+
+  const navLinkStyle = ({ isActive }) =>
+    isActive
+      ? "text-green-500 font-semibold dark:text-orange-400"
+      : "text-gray-600 dark:text-gray-300 hover:text-green-500 dark:hover:text-orange-400";
 
   return (
     <nav className="bg-white shadow-md sticky top-0 z-50 dark:bg-gray-900">
@@ -49,12 +53,12 @@ const Navbar = () => {
 
         {/* Center Nav Links (Desktop) */}
         <div className="hidden md:flex space-x-6 text-sm justify-center flex-1">
-          <NavLink to="/" className={({ isActive }) => isActive ? "text-green-500 font-semibold dark:text-orange-400" : "hover:text-green-500 dark:hover:text-orange-400"}>Home</NavLink>
-          <NavLink to="/allRecipes" className={({ isActive }) => isActive ? "text-green-500 font-semibold dark:text-orange-400" : "hover:text-green-500 dark:hover:text-orange-400"}>All Recipes</NavLink>
+          <NavLink to="/" className={navLinkStyle}>Home</NavLink>
+          <NavLink to="/allRecipes" className={navLinkStyle}>All Recipes</NavLink>
           {user && (
             <>
-              <NavLink to="/addRecipe" className={({ isActive }) => isActive ? "text-green-500 font-semibold dark:text-orange-400" : "hover:text-green-500 dark:hover:text-orange-400"}>Add Recipe</NavLink>
-              <NavLink to="/myRecipes" className={({ isActive }) => isActive ? "text-green-500 font-semibold dark:text-orange-400" : "hover:text-green-500 dark:hover:text-orange-400"}>My Recipes</NavLink>
+              <NavLink to="/addRecipe" className={navLinkStyle}>Add Recipe</NavLink>
+              <NavLink to="/myRecipes" className={navLinkStyle}>My Recipes</NavLink>
             </>
           )}
         </div>
@@ -75,7 +79,7 @@ const Navbar = () => {
                   alt="profile"
                   className="w-10 h-10 rounded-full border border-gray-300"
                 />
-                <div className="absolute right-0 mt-12 w-48 bg-white border rounded shadow-md opacity-0 group-hover:opacity-100 transition-opacity px-3 py-2 text-sm text-gray-700">
+                <div className="absolute right-0 mt-12 w-48 bg-white border rounded shadow-md opacity-0 group-hover:opacity-100 transition-opacity px-3 py-2 text-sm text-gray-700 dark:bg-gray-800 dark:text-gray-200">
                   {currentUser?.email}
                 </div>
               </div>
@@ -95,12 +99,12 @@ const Navbar = () => {
       {/* Mobile Menu */}
       {isOpen && (
         <div className="md:hidden flex flex-col gap-4 px-4 pb-4 text-sm">
-          <NavLink to="/" className={({ isActive }) => isActive ? "text-green-500 font-semibold" : "hover:text-green-500"}>Home</NavLink>
-          <NavLink to="/allRecipes" className={({ isActive }) => isActive ? "text-green-500 font-semibold" : "hover:text-green-500"}>All Recipes</NavLink>
+          <NavLink to="/" className={navLinkStyle}>Home</NavLink>
+          <NavLink to="/allRecipes" className={navLinkStyle}>All Recipes</NavLink>
           {user && (
             <>
-              <NavLink to="/addRecipe" className={({ isActive }) => isActive ? "text-green-500 font-semibold" : "hover:text-green-500"}>Add Recipe</NavLink>
-              <NavLink to="/myRecipes" className={({ isActive }) => isActive ? "text-green-500 font-semibold" : "hover:text-green-500"}>My Recipes</NavLink>
+              <NavLink to="/addRecipe" className={navLinkStyle}>Add Recipe</NavLink>
+              <NavLink to="/myRecipes" className={navLinkStyle}>My Recipes</NavLink>
             </>
           )}
           {!user ? (
