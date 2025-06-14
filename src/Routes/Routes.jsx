@@ -28,13 +28,13 @@ const router = createBrowserRouter([
         },
         {
             path: 'allRecipes',
-            loader: () => fetch('http://localhost:3000/recipes'),
+            loader: () => fetch('https://recipe-book-server-orcin.vercel.app/recipes'),
             Component:AllRecipe
         },
         {
             path: 'cuisine/:cuisine',
             loader: ({ params }) =>
-                fetch(`http://localhost:3000/recipes?cuisine=${params.cuisineType}`),
+                fetch(`https://recipe-book-server-orcin.vercel.app/recipes?cuisine=${params.cuisineType}`),
             element: <CuisineRecipes />
         },
 
@@ -58,7 +58,7 @@ const router = createBrowserRouter([
         },
         {
             path: 'recipeDetails/:id',
-            loader: ({params}) => fetch(`http://localhost:3000/recipes/${params.id}`),
+            loader: ({params}) => fetch(`https://recipe-book-server-orcin.vercel.app/recipes/${params.id}`),
             Component: RecipeDetails
         }
 

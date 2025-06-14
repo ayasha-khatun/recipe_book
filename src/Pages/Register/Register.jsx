@@ -38,7 +38,7 @@ const Register = () => {
 
     createUser(email, password)
       .then((result) => {
-        fetch('http://localhost:3000/users', {
+        fetch('https://recipe-book-server-orcin.vercel.app/users', {
           method: 'POST',
           headers: {
             'content-type': 'application/json',

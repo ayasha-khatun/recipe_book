@@ -1,6 +1,6 @@
-import React, { useContext } from 'react';
+import  { useContext } from 'react';
 import { FaGoogle } from 'react-icons/fa';
-import { Link, useLocation, useNavigate } from 'react-routergit';
+import { Link, useLocation, useNavigate } from 'react-router';
 import { AuthContext } from '../../Contexts/AuthContexts';
 import Swal from 'sweetalert2';
 
@@ -24,7 +24,7 @@ const Login = () => {
           name: user.displayName || 'User', // fallback name
         };
 
-        fetch('http://localhost:3000/users', {
+        fetch('https://recipe-book-server-orcin.vercel.app/users', {
           method: 'PATCH',
           headers: {
             'content-type': 'application/json',

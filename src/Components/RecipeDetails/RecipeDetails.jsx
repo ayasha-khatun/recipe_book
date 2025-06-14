@@ -13,7 +13,7 @@ const RecipeDetails = () => {
   const [likeCount, setLikeCount] = useState(loadedRecipe.likes || 0);
 
   useEffect(() => {
-    fetch(`http://localhost:3000/recipes/${id}`)
+    fetch(`https://recipe-book-server-orcin.vercel.app/recipes/${id}`)
       .then(res => res.json())
       .then(data => {
         setRecipe(data);
@@ -28,7 +28,7 @@ const RecipeDetails = () => {
   }
 
   // Proceed to like
-  fetch(`http://localhost:3000/recipes/${id}/like`, {
+  fetch(`https://recipe-book-server-orcin.vercel.app/recipes/${id}/like`, {
     method: 'PATCH',
     headers: {
       'Content-Type': 'application/json',

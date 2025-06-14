@@ -12,7 +12,7 @@ const MyRecipes = () => {
   useEffect(() => {
 
     if(user?.email){
-      fetch(`http://localhost:3000/my-recipes?email=${user.email}`, { // Changed endpoint to /my-recipes
+      fetch(`https://recipe-book-server-orcin.vercel.app/my-recipes?email=${user.email}`, { // Changed endpoint to /my-recipes
         headers: {
           authorization: `Bearer ${localStorage.getItem('accessToken')}`,
         },
@@ -39,7 +39,7 @@ const MyRecipes = () => {
       confirmButtonText: 'Yes, delete it!'
     }).then((result) => {
       if (result.isConfirmed) {
-        fetch(`http://localhost:3000/recipes/${id}`, { // Fixed: using recipe id instead of user._id
+        fetch(`https://recipe-book-server-orcin.vercel.app/recipes/${id}`, { // Fixed: using recipe id instead of user._id
           method: 'DELETE',
           headers: {
             authorization: `Bearer ${localStorage.getItem('accessToken')}`,
@@ -76,7 +76,7 @@ const MyRecipes = () => {
       email: user.email
     };
 
-    fetch(`http://localhost:3000/recipes/${selectedRecipe._id}`, {
+    fetch(`https://recipe-book-server-orcin.vercel.app/recipes/${selectedRecipe._id}`, {
       method: 'PATCH', // Changed from PUT to PATCH
       headers: { 
         'Content-Type': 'application/json',

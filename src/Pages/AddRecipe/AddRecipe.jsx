@@ -41,7 +41,7 @@ const AddRecipe = () => {
       email: user?.email || 'guest@recipe.com', // ✅ Include user email
     };
 
-    fetch('http://localhost:3000/recipes', {
+    fetch('https://recipe-book-server-orcin.vercel.app/recipes', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',

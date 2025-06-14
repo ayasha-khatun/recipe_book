@@ -8,7 +8,7 @@ const Home = () => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetch('http://localhost:3000/recipes-top')
+    fetch('https://recipe-book-server-orcin.vercel.app/recipes-top')
       .then(res => {
         if (!res.ok) throw new Error('Failed to fetch');
         return res.json();

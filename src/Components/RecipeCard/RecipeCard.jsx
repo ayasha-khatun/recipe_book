@@ -6,7 +6,7 @@ const RecipeCard = ({recipe}) => {
     return (
       <div className="card bg-base-100 shadow-sm">
             <figure>
-                <img className=''
+                <img className=' h-72'
                 src={image}
                 alt="Shoes" />
             </figure>

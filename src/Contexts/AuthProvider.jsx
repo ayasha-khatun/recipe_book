@@ -38,7 +38,7 @@ const AuthProvider = ({ children }) => {
         photo: loggedInUser.photoURL
       };
 
-      const res = await fetch("http://localhost:3000/users", {
+      const res = await fetch("https://recipe-book-server-orcin.vercel.app/users", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(userData)

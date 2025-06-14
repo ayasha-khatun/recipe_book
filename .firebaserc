@@ -1,5 +1,8 @@
 {
   "projects": {
-    "default": "recipe-book-app-58c35"
-  }
+    "default": "recipe-book-app-58c35",
+    "firebase use": "recipe-book-app-58c35"
+  },
+  "targets": {},
+  "etags": {}
 }

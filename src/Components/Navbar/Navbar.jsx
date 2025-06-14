@@ -14,7 +14,7 @@ const Navbar = () => {
   // Fetch user from backend or fallback to Firebase user object
   useEffect(() => {
     if (user?.email) {
-      fetch("http://localhost:3000/users")
+      fetch("https://recipe-book-server-orcin.vercel.app/users")
         .then((res) => res.json())
         .then((data) => {
           const matched = data.find((u) => u.email === user.email);

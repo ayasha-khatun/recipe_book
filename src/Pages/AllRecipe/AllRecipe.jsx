@@ -8,7 +8,7 @@ const AllRecipe = () => {
   const [selectedCuisine, setSelectedCuisine] = useState('All');
 
   useEffect(() => {
-    fetch('http://localhost:3000/recipes')
+    fetch('https://recipe-book-server-orcin.vercel.app/recipes')
       .then(res => res.json())
       .then(data => {
         setRecipes(data);
